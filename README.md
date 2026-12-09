@@ -43,16 +43,13 @@ Aider les équipes support à trier et résoudre les incidents plus vite, sans r
 
 En complément de la partie native, un module en Python explore une approche multi agents avec CrewAI. Trois agents spécialisés traitent un incident : un Classeur (catégorie, priorité, équipe), un Résolveur (solution) et un Gardien sécurité (contrôle de la proposition, avec un avis VALIDE ou À REVOIR).
 
-Fichiers :
-* `multi_agents_crewai.py` : version autonome, qui traite un incident fourni dans le script.
-* `multi_agents_crewai_servicenow.py` : version qui vise à lire et écrire directement dans ServiceNow via la Table API. Travail en cours : sur l'instance développeur utilisée, les appels REST authentifiés (authentification basique comme clé d'API) renvoient la page de connexion de l'instance, ce qui indique une configuration de sécurité bloquant l'authentification REST entrante. La lecture et l'écriture en direct étant déjà assurées par la Business Rule native, ce module est conservé en version autonome en attendant.
+Fichier : `multi_agents_crewai_servicenow.py`. Il lit un incident réel dans ServiceNow via la Table API, le fait traiter par les trois agents, puis réécrit le résultat dans l'incident.
+
+Travail en cours : sur l'instance développeur utilisée, les appels REST authentifiés (authentification basique comme clé d'API) renvoient la page de connexion de l'instance, ce qui indique une configuration de sécurité bloquant l'authentification REST entrante. La lecture et l'écriture en direct sont déjà assurées par la Business Rule native, et la connexion directe depuis Python reste une piste à finaliser.
 
 Les clés ne sont pas écrites dans le code. Elles sont lues depuis un fichier `.env` local, non versionné. Un fichier `.env.example` sert de modèle.
 
-Lancer la version autonome :
-1. `pip install crewai litellm python-dotenv`
-2. Copier `.env.example` en `.env` et renseigner la clé Groq.
-3. `python multi_agents_crewai.py`
+Dépendances : `pip install crewai litellm python-dotenv requests`
 
 ## Auteur
 
