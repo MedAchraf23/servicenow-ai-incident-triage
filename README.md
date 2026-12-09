@@ -1,5 +1,8 @@
 # Assistant IA de tri d'incidents pour ServiceNow
- 
+
+
+**Démo vidéo :** https://www.loom.com/share/d37a8154ddae4480a0ef652e7d1c28a4
+
 POC qui ajoute un assistant IA à ServiceNow. À chaque nouvel incident, une IA lit la demande, propose une catégorie, une priorité, l'équipe adaptée et une solution, puis écrit cette proposition dans l'incident pour que le support la valide.
  
 ## Objectif
